@@ -12,6 +12,9 @@
 #define STB_IMAGE_IMPLEMENTATION
 #include <stb_image.h>
 
+#include "Block.h"
+#include "render/block/BlockRenderer.h"
+
 std::optional<GLFWwindow *> initWindow(int width, int height, const char *title, GLFWmonitor *monitor,
                                        GLFWwindow *share);
 
@@ -81,14 +84,13 @@ int main(void) {
         3, 0, 4
     };
 
-    const int SCREEN_HEIGHT = 800;
-    const int SCREEN_WIDTH = 800;
+    constexpr int SCREEN_HEIGHT = 800;
+    constexpr int SCREEN_WIDTH = 800;
 
-    auto window = initWindow(SCREEN_HEIGHT, SCREEN_WIDTH, "LearnOpenGL", NULL, NULL);
+    const auto window = initWindow(SCREEN_HEIGHT, SCREEN_WIDTH, "LearnOpenGL", nullptr, nullptr);
     if (!window) {
         return -1;
     }
-    std::cout << "window" << std::endl;
     // buffers
     unsigned int vertexBuffer = createVertexBufferObject(vertices, sizeof(vertices));
     unsigned int vertexArray = createVertexArrayObject(vertices, sizeof(vertices), vertexBuffer);
@@ -102,45 +104,58 @@ int main(void) {
 
     // shader setup
 
-    auto shader = createDefaultShader();
-    std::cout << "shader created" << std::endl;
+    const auto shader = createDefaultShader();
     if (!shader.has_value()) {
         std::cout << "Problem with Shader";
         return 1;
     }
 
     //texture
-    auto texture = generateTexture("D:\\projects\\C++\\GGE_Minecraft\\src\\gergel.jpg");
-    if (!texture.has_value()) {
+    if (auto texture = generateTexture(R"(D:\projects\C++\GGE_Minecraft\src\gergel.jpg)"); !texture.has_value()) {
         std::cout << "Problem with Texture";
         return 2;
     }
 
 
     glEnable(GL_DEPTH_TEST);
+    const Block block{0,0,0};
+    const Block block2{0,0,0};
+    auto block_renderer = BlockRenderer();
     while (!glfwWindowShouldClose(*window)) {
         processInput(*window);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
         glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
 
 
-        glm::mat4 model = glm::mat4(1.0f);
-        glm::mat4 view = glm::mat4(1.0f);
-        glm::mat4 projection = glm::mat4(1.0f);
-        model = glm::rotate(model, (float) glfwGetTime(), glm::vec3(0.5f, 1.0f, 0.0f));
+        auto model = glm::mat4(1.0f);
+        auto view = glm::mat4(1.0f);
+        auto projection = glm::mat4(1.0f);
+        model = glm::rotate(model, static_cast<float>(glfwGetTime()), glm::vec3(0.5f, 1.0f, 0.0f));
         view = glm::translate(view, glm::vec3(0.0f, 0.0f, -3.0f));
-        projection = glm::perspective(glm::radians(45.0f), (float) SCREEN_WIDTH / (float) SCREEN_HEIGHT, 0.1f, 100.0f);
+        projection = glm::perspective(glm::radians(45.0f), static_cast<float>(SCREEN_WIDTH) / static_cast<float>(SCREEN_HEIGHT), 0.1f, 100.0f);
 
-        (*shader).setMatrix4("projection", projection);
-        // note: currently we set the projection matrix each frame, but since the projection matrix rarely changes it's often best practice to set it outside the main loop only once.
-        (*shader).setMatrix4("view", view);
-        (*shader).setMatrix4("model", model);
-        (*shader).use();
+        shader->setMatrix4("projection", projection);
+        shader->setMatrix4("view", view);
+        shader->setMatrix4("model", model);
+        shader->use();
 
         glBindVertexArray(vertexArray);
         glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, elementBuffer);
         //glDrawElements(GL_TRIANGLES, sizeof(indices), GL_UNSIGNED_INT, 0);
         glDrawArrays(GL_TRIANGLES, 0, 36);
+
+        shader->setMatrix4("projection", projection);
+        shader->setMatrix4("model", glm::translate(glm::rotate(glm::mat4(1.0f), static_cast<float>(glfwGetTime()), glm::vec3(0.5f, -1.0f, 0.0f)), glm::vec3(0.0f, 0.0f, -5.0f)));
+        shader->setMatrix4("view", glm::translate(view, block.getPosition()));
+        shader->use();
+
+        block_renderer.render(block);
+        shader->setMatrix4("projection", projection);
+        shader->setMatrix4("model", glm::translate(glm::rotate(glm::mat4(1.0f), static_cast<float>(glfwGetTime() * 2), glm::vec3(-2.5f, 1.0f, 0.0f)), glm::vec3(0.0f, 0.0f, -5.0f)));
+        shader->setMatrix4("view", glm::translate(view, block.getPosition()));
+        shader->use();
+        block_renderer.render(block2);
+
         glfwSwapBuffers(*window);
 
         glfwPollEvents();

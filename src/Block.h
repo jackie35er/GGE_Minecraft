@@ -5,6 +5,7 @@ class Block
 {
 	glm::vec3 position = glm::vec3(0.0f, 0.0f, 0.0f);
 
+
 public:
 	Block(float x, float y, float z);
 	explicit Block(glm::vec3 position);

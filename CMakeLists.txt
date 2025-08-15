@@ -12,6 +12,9 @@ add_executable(GGE_Minecraft
         src/shader.h
         src/ShaderType.h
         src/glad.c
+        src/render/EntityRenderer.h
+        src/render/block/BlockRenderer.cpp
+        src/render/block/BlockRenderer.h
 )
 
 target_include_directories(GGE_Minecraft PRIVATE dependencies/glfw)
