@@ -1,4 +1,4 @@
-#include "Block.h"
+#include "GGE_Minecraft/render/block/Block.h"
 
 glm::vec3 Block::getPosition() const {
     return this->position;

@@ -4,7 +4,7 @@
 #include <optional>
 #include <glm/glm.hpp>
 
-#include "ShaderType.h"
+#include "./ShaderType.h"
 
 class Shader {
     unsigned int glProgramId;

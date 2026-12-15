@@ -4,8 +4,8 @@
 
 #ifndef BLOCKRENDERER_H
 #define BLOCKRENDERER_H
-#include "../EntityRenderer.h"
-#include "../../Block.h"
+#include "GGE/render/EntityRenderer.h"
+#include "Block.h"
 
 
 class BlockRenderer final : EntityRenderer<Block> {

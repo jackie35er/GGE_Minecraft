@@ -2,7 +2,7 @@
 #include <glfw/include/GLFW/glfw3.h>
 #include <iostream>
 #include <optional>
-#include "shader.h"
+#include "../include/GGE_Minecraft/shader/shader.h"
 #include "ShaderType.h"
 #include <vector>
 #include <glm/glm.hpp>
@@ -12,8 +12,8 @@
 #define STB_IMAGE_IMPLEMENTATION
 #include <stb_image.h>
 
-#include "Block.h"
-#include "render/block/BlockRenderer.h"
+#include "../include/GGE_Minecraft/render/block/Block.h"
+#include "../include/GGE_Minecraft/render/block/BlockRenderer.h"
 
 std::optional<GLFWwindow *> initWindow(int width, int height, const char *title, GLFWmonitor *monitor,
                                        GLFWwindow *share);

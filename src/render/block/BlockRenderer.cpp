@@ -2,9 +2,7 @@
 // Created by jackie35er on 29.07.2025.
 //
 
-#include "BlockRenderer.h"
-
-#include <iostream>
+#include "GGE_Minecraft/render/block/BlockRenderer.h"
 
 #include "glad/glad.h"
 
@@ -24,7 +22,6 @@ BlockRenderer::BlockRenderer() {
 
     glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 5 * sizeof(float), reinterpret_cast<void *>(3 * sizeof(float)));
     glEnableVertexAttribArray(1);
-
 }
 
 

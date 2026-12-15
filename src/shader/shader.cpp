@@ -1,8 +1,7 @@
-#include "shader.h"
+#include "GGE_Minecraft/shader/shader.h"
 
 #include <iostream>
 
-#include "ShaderType.h"
 #include "glad/glad.h"
 #include "glm/gtc/type_ptr.hpp"
 

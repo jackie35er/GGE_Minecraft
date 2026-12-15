@@ -6,18 +6,12 @@
 #define ENTITYRENDERER_H
 
 
-template <typename ENTITY>
+template<typename ENTITY>
 
 class EntityRenderer {
 public:
     virtual ~EntityRenderer() = default;
-    virtual void render(ENTITY entity);
 
+    virtual void render(ENTITY entity) = 0;
 };
-
-template<typename ENTITY>
-void EntityRenderer<ENTITY>::render(ENTITY entity) {
-}
-
-
 #endif //ENTITYRENDERER_H
