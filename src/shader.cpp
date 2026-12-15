@@ -23,7 +23,7 @@ const char* readShaderContent(const char* filename) {
 	return content;
 }
 
-std::optional<unsigned int> createGLShader(const char*& source, ShaderType shaderType) {
+std::optional<unsigned int> createGLShader(const char*& source, const ShaderType shaderType) {
 	auto shader = glCreateShader(shaderType);
 	glShaderSource(shader, 1, &source, nullptr);
 	glCompileShader(shader);
@@ -37,25 +37,7 @@ std::optional<unsigned int> createGLShader(const char*& source, ShaderType shade
 		return std::nullopt;
 	}
 
-	return std::optional<unsigned int>{shader};
-}
-
-std::optional<unsigned int> createShaderProgram(const unsigned int vertexShader, const unsigned int fragmentShader) {
-	auto shaderProgram = glCreateProgram();
-	glAttachShader(shaderProgram, vertexShader);
-	glAttachShader(shaderProgram, fragmentShader);
-	glLinkProgram(shaderProgram);
-
-	int success;
-	char infoLog[512];
-	glGetProgramiv(shaderProgram, GL_LINK_STATUS, &success);
-	if (!success) {
-		glGetProgramInfoLog(shaderProgram, 512, NULL, infoLog);
-		std::cerr << "ERROR::PROGRAMM::SHADER_LINKING_FAILED\n" << infoLog << std::endl;
-		return std::nullopt;
-	}
-
-	return std::optional{shaderProgram};
+	return std::optional{shader};
 }
 
 std::optional<Shader> createShader(const std::vector<unsigned int> &shaderIds) {
@@ -99,7 +81,7 @@ void Shader::setInt(const std::string& name, const int value) const {
 }
 
 void Shader::setFloat(const std::string& name, const float value) const {
-	glUniform1i(glGetUniformLocation(this->glProgramId, name.c_str()), value);
+	glUniform1f(glGetUniformLocation(this->glProgramId, name.c_str()), value);
 }
 
 void Shader::setMatrix4(const std::string& name, glm::mat4 value) const {

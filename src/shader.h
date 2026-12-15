@@ -20,11 +20,11 @@ public:
 };
 
 
-const char * readShaderContent(const char* filename);
+[[nodiscard]] const char * readShaderContent(const char* filename);
 
-std::optional<unsigned int> createGLShader(const char*& source, ShaderType shaderType);
+[[nodiscard]] std::optional<unsigned int> createGLShader(const char*& source, ShaderType shaderType);
 
-std::optional<unsigned int> createShaderProgram(unsigned int vertexShader, unsigned int fragmentShader);
+[[nodiscard]] std::optional<unsigned int> createShaderProgram(unsigned int vertexShader, unsigned int fragmentShader);
 
-std::optional<Shader> createShader(const std::vector<unsigned int> &shaderIds);
+[[nodiscard]] std::optional<Shader> createShader(const std::vector<unsigned int> &shaderIds);
 
